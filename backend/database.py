@@ -11,7 +11,8 @@ except ImportError:
     MongoClient = None
     PyMongoError = Exception
 
-LOCAL_DB_PATH = Path(__file__).resolve().parent / "local_db.json"
+_BASE_DB_DIR = Path("/tmp") if os.getenv("VERCEL") else Path(__file__).resolve().parent
+LOCAL_DB_PATH = _BASE_DB_DIR / "local_db.json"
 
 COLLECTIONS = [
     "users",
